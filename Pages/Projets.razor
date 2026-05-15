@@ -404,8 +404,50 @@
     {
         new Projet
         {
+            Titre = "SAIEN - Site web",
+            Description = "Développement et intégration du site officiel de SAIEN pour structurer la communication du réseau autour de l’IA, de la data et la cybersécurité. Ce projet valorise mes compétences en ingénierie web : modélisation de contenus, intégrations externes, sécurisation, observabilité et maintenance évolutive.",
+            Technologies = new List<string> { "Next.js", "React", "Oracle Cloud VPS", "o2switch", "Object Storage", "s3", "CI/CD", "REST API", "Sécurité Web", "Docker" },
+            Images = new List<string>
+            {
+                "images/saien1.png",
+                "images/saien2.svg",
+                "images/saien3.png"
+            },
+            LienGithub = "",
+            LienDemo = "https://saien.org"
+        },
+        new Projet
+        {
+            Titre = "MAKTOUM-BTP - Site web",
+            Description = "Réalisation d’un site institutionnel BTP robuste et évolutif, centré sur la valorisation des services et références. J’y ai appliqué des pratiques d’intégration web (sections réutilisables, optimisation des médias, accessibilité), ainsi qu’une approche DevOps pour le déploiement, la configuration DNS/SSL et la fiabilité en production.",
+            Technologies = new List<string> { "Svelte", "o2switch", "HTML", "CSS", "JavaScript", "Bootstrap", "CI/CD", "DNS/SSL", "Nginx" },
+            Images = new List<string>
+            {
+                "images/maktoom1.jpg",
+                "images/maktoom2.png",
+                "images/maktoom3.png"
+            },
+            LienGithub = "",
+            LienDemo = "https://www.maktoum-btp.com/"
+        },
+        new Projet
+        {
+            Titre = "Climaltera - Site web",
+            Description = "Conception et intégration d’un site vitrine orienté métier pour Climaltera, avec une architecture front-end responsive, une hiérarchisation claire des contenus et une optimisation du parcours utilisateur. Le projet met en avant mes compétences en développement web, performance (Core Web Vitals), lead tech et mise en production.",
+            Technologies = new List<string> { "Svelte", "o2switch", "HTML", "CSS", "JavaScript", "Responsive Design", "SEO", "Docker", "Nginx" },
+            Images = new List<string>
+            {
+                "images/climaltera1.png",
+                "images/climaltera2.png",
+                "images/climaltera3.png"
+            },
+            LienGithub = "",
+            LienDemo = "https://climaltera.com/"
+        },
+        new Projet
+        {
             Titre = "BestProfiles - IA pour le recrutement",
-            Description = "Plateforme innovante de tri et de matching de CVs basée sur l’IA et le NLP, développée en auto-entrepreneur. BestProfiles permet aux recruteurs et établissements d’enseignement de gagner un temps considérable dans la présélection des candidatures grâce à un scoring intelligent, au matching automatique avec les offres et à un chatbot conversationnel. La solution intègre un front Angular ergonomique, un backend Python (FastAPI) orchestrant les modèles NLP et le scoring et une base vectorielle (ChromaDB) pour les recherches avancées. Des benchmarks intégrés démontrent les gains de temps (de 5 à 1000 CVs) et la précision des résultats par rapport à une sélection manuelle.",
+            Description = "Plateforme innovante de tri et de matching de CVs basée sur l’IA et le NLP, développée en auto-entrepreneur. BestProfiles permet aux recruteurs et établissements d’enseignement de gagner un temps considérable dans la présélection des candidatures grâce à un scoring intelligent, au matching automatique avec les offres et à un chatbot conversationnel. La solution intègre un front Angular ergonomique, un backend Python (FastAPI) orchestrant les modèles NLP et le scoring et une base vectorielle (ChromaDB) pour les recherches avancées.",
             Technologies = new List<string> { "Angular", "FastAPI", "Python", "NLP", "Docker", "MongoDB", "LLM", "RAG", "Langchain", "OpenAI", "Swagger" },
             Images = new List<string> { "images/BestProfiles.svg" },
             LienGithub = "https://github.com/dioprawane/best_profiles_frontend",
@@ -457,16 +499,7 @@
             LienGithub = "https://github.com/dioprawane/flutter_vinted_projet",
             LienDemo = "" // pas de demo live, mais on peut déployer si tu le souhaites
         },
-        new Projet
-        {
-            Titre = "Optimisation GPU de l’algorithme Viola-Jones",
-            Description = "Projet académique réussi avec brio visant à réimplémenter et optimiser l’algorithme classique de détection de visages de Viola & Jones. L’objectif principal était d’accélérer le calcul en déplaçant les opérations intensives (images intégrales, scans, transpositions) du CPU vers le GPU via CUDA. Le projet inclut une version CPU et une version GPU, des benchmarks comparatifs, ainsi qu’une détection multi-étapes améliorée pour obtenir de meilleures performances.",
-            Technologies = new List<string> { "Python", "CUDA", "NumPy", "OpenCV", "Pillow" },
-            Images = new List<string> { "images/unice.webp", "images/physics_result.jpg" },
-            LienGithub = "https://github.com/dioprawane/projet_viola_jones_ML",
-            LienDemo = ""
-        },
-        new Projet
+        /*new Projet
         {
             Titre = "AssignmentApp – Gestion des Devoirs en Ligne",
             Description = "Application web développée avec Angular et Node.js pour gérer les devoirs (assignments) : ajout, modification, suppression et suivi. Intégration d’Angular Material pour l’UI, gestion de collections (élèves, matières), pagination, filtres, formulaires avancés (Stepper) et popups de détails. Le projet inclut un back-end MongoDB et l’hébergement complet (front et back) sur Render. Des dashboards interactifs Power BI ont été intégrés pour le suivi des données.",
@@ -474,7 +507,7 @@
             Images = new List<string> { "images/unice.webp", "images/angular.svg" },
             LienGithub = "https://github.com/dioprawane/DIOP_PRUDENT_AngularProjetAssignments",
             LienDemo = "https://service2222-projet-angular-front-end.onrender.com"
-        },
+        },*/
         new Projet
         {
             Titre = "Pricing Immobilier & Prédiction d’Obésité",
