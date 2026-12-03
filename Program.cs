@@ -27,7 +27,7 @@ builder.Services.AddScoped(sp => new AnalyticsApiClient(
     {
         //BaseAddress = new Uri("http://127.0.0.1:8000/") // ou depuis config
         //BaseAddress = new Uri("https://back-portefolio.onrender.com/") // ou depuis config
-        BaseAddress = new Uri("https://api.srdiop.com/") // ou depuis config
+        BaseAddress = new Uri("https://api.srdiop.fr/") // ou depuis config
     }
 ));
 
