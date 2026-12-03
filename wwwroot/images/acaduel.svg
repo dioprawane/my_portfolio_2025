@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="orGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9D976"/>
+      <stop offset="50%" stop-color="#F2C14E"/>
+      <stop offset="100%" stop-color="#C99A2C"/>
+    </linearGradient>
+    <g id="star">
+      <path d="M 0,-10 L 3,-3 L 10,-3 L 4,2 L 6,9 L 0,5 L -6,9 L -4,2 L -10,-3 L -3,-3 Z"/>
+    </g>
+  </defs>
+
+  <!-- Fond bleu marine -->
+  <rect width="1024" height="1024" fill="#1B2A5E"/>
+
+  <!-- Anneaux dorés -->
+  <circle cx="512" cy="512" r="478" fill="none" stroke="#F2C14E" stroke-width="10"/>
+  <circle cx="512" cy="512" r="456" fill="none" stroke="#F2C14E" stroke-width="3" opacity="0.5"/>
+
+  <!-- Etoiles decoratives -->
+  <g fill="#F2C14E">
+    <use href="#star" transform="translate(512,88) scale(2.2)"/>
+    <use href="#star" transform="translate(100,512) scale(2.2)"/>
+    <use href="#star" transform="translate(924,512) scale(2.2)"/>
+  </g>
+
+  <!-- Trophee -->
+  <g transform="translate(512, 480) scale(3.6)">
+    <!-- Anses -->
+    <path d="M -45,-50 Q -75,-45 -75,-15 Q -75,10 -55,15"
+          stroke="url(#orGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M 45,-50 Q 75,-45 75,-15 Q 75,10 55,15"
+          stroke="url(#orGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- Coupe -->
+    <path d="M -55,-65 L 55,-65 L 50,15 Q 50,30 35,35 L -35,35 Q -50,30 -50,15 Z"
+          fill="url(#orGrad)"/>
+    <path d="M -42,-55 L -38,-55 L -33,20 L -37,20 Z" fill="#FFFFFF" opacity="0.4"/>
+    <ellipse cx="0" cy="-65" rx="55" ry="8" fill="#F9D976"/>
+    <ellipse cx="0" cy="-65" rx="48" ry="5" fill="#C99A2C"/>
+    <!-- Etoile centrale -->
+    <g transform="translate(0, -25)">
+      <path d="M 0,-18 L 5,-6 L 18,-5 L 8,3 L 11,15 L 0,9 L -11,15 L -8,3 L -18,-5 L -5,-6 Z"
+            fill="#1B2A5E"/>
+    </g>
+    <!-- N°1 -->
+    <text x="0" y="20" text-anchor="middle"
+          font-family="Georgia, 'DejaVu Serif', serif"
+          font-size="28" font-weight="bold" fill="#1B2A5E">N&#176;1</text>
+    <!-- Tige et base -->
+    <rect x="-12" y="35" width="24" height="20" fill="url(#orGrad)"/>
+    <rect x="-35" y="55" width="70" height="12" rx="2" fill="url(#orGrad)"/>
+    <rect x="-40" y="65" width="80" height="18" rx="2" fill="#C99A2C"/>
+    <rect x="-20" y="69" width="40" height="10" rx="1" fill="#1B2A5E"/>
+    <text x="0" y="77" text-anchor="middle"
+          font-family="Arial, 'DejaVu Sans', sans-serif"
+          font-size="9" font-weight="bold" fill="#F2C14E" letter-spacing="2">TOP</text>
+  </g>
+</svg>

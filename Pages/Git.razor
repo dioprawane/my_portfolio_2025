@@ -145,6 +145,13 @@ else
         </RadzenColumn>
     </RadzenRow>
 
+    @if (apiUnavailable)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false">
+            Les statistiques GitHub sont momentanément indisponibles (le service de données ne répond pas). Réessayez plus tard.
+        </RadzenAlert>
+    }
+
     <RadzenRow Style="--rz-text-h2-line-height: 1; --rz-text-h2-font-weight: 200;">
         <RadzenColumn Size="12" SizeMD="12" SizeXL="2">
             <RadzenRow>
@@ -478,6 +485,7 @@ else
     }
 
     bool isRefreshing;
+    bool apiUnavailable;
     CancellationTokenSource? _pollCts;
     string jobStatus = "idle";
 
@@ -514,6 +522,12 @@ else
             .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
 
         // 2) Fenêtre continue: du +petit au +grand mois de la réponse (inclus)
+        if (raw.Count == 0)
+        {
+            commitsByMonth = new();
+        }
+        else
+        {
         var minMonth = raw.Keys.Min();
         var maxMonth = raw.Keys.Max();
         int monthsCount = ((maxMonth.Year - minMonth.Year) * 12) + (maxMonth.Month - minMonth.Month) + 1;
@@ -524,6 +538,7 @@ else
             .Select(m => new MonthPoint(m.ToString("MM/yy", CultureInfo.InvariantCulture),
                                         raw.TryGetValue(m, out var c) ? c : 0))
             .ToList();
+        }
 
 
         reposCount = o.Kpis.Repos;
@@ -546,7 +561,7 @@ else
         closeRatio = reposAll > 0 ? (soloRepos + (reposAll - reposCount)) / (double)reposAll : 0;
         closeRatioPercentage = closeRatio * 100;
 
-        languages = o.Languages
+        languages = (o.Languages ?? new())
             .OrderByDescending(l => l.Bytes)
             .Select(l => new KeyValuePair<string, long>(l.Language, l.Bytes))
             .ToList();
@@ -574,7 +589,7 @@ else
             .Where(kv => !hiddenLangs.Contains(kv.Key))
             .ToList();
 
-        topStars = o.TopStars
+        topStars = (o.TopStars ?? new())
             .OrderByDescending(t => t.Stars)
             .Take(8)
             .Select(t => new KeyValuePair<string, int>(t.Name, t.Stars))
@@ -614,6 +629,7 @@ else
         var sumTop5 = top5.Sum(kv => kv.Value);
 
         languagesShareTop5 = top5
+            .Where(_ => sumTop5 > 0)
             .Select(kv => new LangShare($"{kv.Key} ({Math.Round(kv.Value * 100.0 / sumTop5, 1)}%)",
                                         Math.Round(kv.Value * 100.0 / sumTop5, 1)))
             .ToList();
@@ -631,7 +647,16 @@ else
     {
 
         // récupère la liste depuis l’API (rapide, tu la caches localement si tu veux)
-        repos = await Analytics.GetReposAsync(owner) ?? new();
+        try
+        {
+            repos = await Analytics.GetReposAsync(owner) ?? new();
+        }
+        catch (Exception ex)
+        {
+            apiUnavailable = true;
+            repos = new();
+            Console.WriteLine($"[Git] Could not load repos from API: {ex.Message}");
+        }
         // topics distincts pour le filtre
         allTopics = repos.SelectMany(r => r.Topics ?? new())
                          .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -641,12 +666,20 @@ else
 
 
         // 1) pré-afficher depuis le cache local si dispo
-        var localCached = await Cache.GetJsonAsync<Cached<OverviewDto>>(CacheKey);
-        if (localCached?.Data is not null)
+        try
         {
-            overview = localCached.Data;
-            ApplyOverview(overview);
-            StateHasChanged();
+            var localCached = await Cache.GetJsonAsync<Cached<OverviewDto>>(CacheKey);
+            if (localCached?.Data is not null)
+            {
+                overview = localCached.Data;
+                ApplyOverview(overview);
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[Git] Invalid local cache, ignored: {ex.Message}");
+            try { await Cache.RemoveAsync(CacheKey); } catch { }
         }
 
         // 2) récupérer le JSON "latest" côté API (rapide) puis rafraîchir le cache local
@@ -664,9 +697,10 @@ else
                 });
             }
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex)
         {
-            Console.WriteLine($"[Home] Could not load cached overview from API: {ex.Message}");
+            if (overview is null) apiUnavailable = true;
+            Console.WriteLine($"[Git] Could not load cached overview from API: {ex.Message}");
         }
     }
 
