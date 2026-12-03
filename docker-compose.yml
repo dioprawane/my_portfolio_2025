@@ -1,0 +1,9 @@
+services:
+  portfolio:
+    build: .
+    image: my_portfolio_2025
+    container_name: my_portfolio_2025
+    restart: unless-stopped
+    # Exposé uniquement en local sur le VPS : le reverse proxy (Nginx) relaie srdiop.fr vers ce port.
+    ports:
+      - "127.0.0.1:8090:80"
